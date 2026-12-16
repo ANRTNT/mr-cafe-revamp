@@ -1,4 +1,8 @@
 // ============ CONFIG ============
+const savedTheme = localStorage.getItem('mrCoffeeTheme');
+if (savedTheme === 'light' || savedTheme === 'dark') {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+}
 const API_BASE = '';
 const MENU_ENDPOINT = API_BASE ? API_BASE + '/api/menu.php' : 'api/menu.php';
 const ORDERS_ENDPOINT = API_BASE ? API_BASE + '/api/orders.php' : 'api/orders.php';
@@ -529,8 +533,200 @@ function initAccountPage() {
   }
 }
 
+// ============ LIGHT SWITCH PULL-CORD ============
+function initLightSwitch() {
+  if (document.querySelector('.light-switch')) return;
+
+  const restX = 22;
+  const restY = 58;
+  let x = restX;
+  let y = restY;
+  let vx = 0;
+  let vy = 0;
+  let dragging = false;
+  let startClientX = 0;
+  let startClientY = 0;
+  let toggledThisPull = false;
+  let animId = null;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'light-switch';
+  wrap.setAttribute('aria-label', 'تغییر حالت شب و روز');
+  wrap.innerHTML = `
+    <svg viewBox="0 0 44 175" fill="none">
+      <defs>
+        <linearGradient id="knobGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e8b86d"/>
+          <stop offset="55%" stop-color="#b87a38"/>
+          <stop offset="100%" stop-color="#5e371b"/>
+        </linearGradient>
+      </defs>
+      <circle cx="22" cy="2" r="3.5" fill="#d9a441" opacity="0.85"/>
+      <path id="cordPath" d="M 22 0 Q 22 29 22 58" stroke="#cbb082" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <g id="cordKnob" class="light-switch-hit" transform="translate(22, 58)">
+        <circle cx="0" cy="0" r="20" fill="transparent"/>
+        <circle cx="0" cy="-9" r="2.5" stroke="#d9a441" stroke-width="1.6" fill="none"/>
+        <ellipse cx="0" cy="2" rx="7" ry="11" fill="url(#knobGrad)" stroke="#f2e8d5" stroke-opacity="0.35" stroke-width="1"/>
+        <ellipse cx="-2" cy="-2" rx="1.8" ry="3.8" fill="#fff" opacity="0.28"/>
+      </g>
+    </svg>
+  `;
+
+  const hint = document.createElement('div');
+  hint.className = 'light-switch-hint';
+  const updateHint = () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    hint.textContent = isLight ? 'بکش برای حالت شب 🌙' : 'بکش برای حالت روز ☀️';
+  };
+  updateHint();
+  wrap.appendChild(hint);
+
+  const brandEl = document.querySelector('header.top .brand');
+  if (brandEl) {
+    brandEl.appendChild(wrap);
+  } else {
+    document.body.appendChild(wrap);
+  }
+
+  const cordPath = wrap.querySelector('#cordPath');
+  const knob = wrap.querySelector('#cordKnob');
+
+  function renderCord() {
+    // Quadratic bezier bends naturally with horizontal velocity/offset for a wiggly feel
+    const ctrlX = restX + (x - restX) * 0.35 - vx * 1.4;
+    const ctrlY = y * 0.52;
+    cordPath.setAttribute('d', `M ${restX} 0 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`);
+    const tilt = Math.max(-22, Math.min(22, (x - restX) * 0.65 - vx * 0.9));
+    knob.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
+  }
+
+  function toggleThemeWithReveal() {
+    const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    localStorage.setItem('mrCoffeeTheme', next);
+
+    const rect = wrap.getBoundingClientRect();
+    const originX = rect.left + restX;
+    const originY = 12;
+
+    const applyTheme = () => {
+      document.documentElement.setAttribute('data-theme', next);
+      updateHint();
+    };
+
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const transition = document.startViewTransition(applyTheme);
+      transition.ready.then(() => {
+        const endRadius = Math.hypot(
+          Math.max(originX, window.innerWidth - originX),
+          Math.max(originY, window.innerHeight - originY)
+        );
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${originX}px ${originY}px)`,
+              `circle(${endRadius}px at ${originX}px ${originY}px)`,
+            ],
+          },
+          {
+            duration: 580,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      });
+    } else {
+      applyTheme();
+    }
+  }
+
+  function stepSpring() {
+    if (dragging) {
+      animId = null;
+      return;
+    }
+    const stiffness = 0.16;
+    const damping = 0.82;
+    const ax = (restX - x) * stiffness;
+    const ay = (restY - y) * stiffness;
+    vx = (vx + ax) * damping;
+    vy = (vy + ay) * damping;
+    x += vx;
+    y += vy;
+    renderCord();
+
+    if (Math.abs(vx) > 0.08 || Math.abs(vy) > 0.08 || Math.abs(x - restX) > 0.2 || Math.abs(y - restY) > 0.2) {
+      animId = requestAnimationFrame(stepSpring);
+    } else {
+      x = restX;
+      y = restY;
+      vx = 0;
+      vy = 0;
+      renderCord();
+      animId = null;
+    }
+  }
+
+  function startSpring() {
+    if (!animId) animId = requestAnimationFrame(stepSpring);
+  }
+
+  knob.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    dragging = true;
+    toggledThisPull = false;
+    startClientX = e.clientX;
+    startClientY = e.clientY;
+    wrap.classList.add('dragging');
+    knob.setPointerCapture(e.pointerId);
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+  });
+
+  knob.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startClientX;
+    const dy = e.clientY - startClientY;
+
+    // Elastic pull resistance
+    x = restX + Math.max(-24, Math.min(24, dx * 0.55));
+    y = restY + Math.max(-14, Math.min(72, dy * 0.78));
+    vx = dx * 0.05;
+    renderCord();
+
+    if (!toggledThisPull && y - restY > 36) {
+      toggledThisPull = true;
+      toggleThemeWithReveal();
+    }
+  });
+
+  const endPull = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    wrap.classList.remove('dragging');
+    const movedDist = Math.hypot(e.clientX - startClientX, e.clientY - startClientY);
+
+    // Quick click/tap also gives a cute wiggle & toggles theme
+    if (!toggledThisPull && movedDist < 8) {
+      vy = 11;
+      vx = (Math.random() > 0.5 ? 1 : -1) * 6;
+      toggleThemeWithReveal();
+    } else {
+      // Add subtle lateral wiggle on release
+      vx += (Math.random() > 0.5 ? 1 : -1) * 4.5;
+    }
+    startSpring();
+  };
+
+  knob.addEventListener('pointerup', endPull);
+  knob.addEventListener('pointercancel', endPull);
+}
+
 // ============ BOOTSTRAP ============
 document.addEventListener('DOMContentLoaded', async () => {
+  initLightSwitch();
   updateCartBadge();
   renderCart();
   initOrderForm();

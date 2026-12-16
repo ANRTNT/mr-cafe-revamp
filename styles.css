@@ -76,7 +76,7 @@ header.top {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 14px 24px;
 }
-.brand { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; position: relative; }
 .brand-mark {
   width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; object-fit: cover;
   border: 1.5px solid rgba(217, 164, 65, 0.45);
@@ -495,10 +495,165 @@ footer {
   .summary { position: static; }
 }
 @media (max-width: 640px) {
-  .nav { padding: 12px 16px; flex-wrap: wrap; }
-  nav.navlinks { order: 3; width: 100%; justify-content: center; gap: 18px; font-size: 0.85rem; padding-top: 6px; border-top: 1px solid rgba(217,164,65,0.12); }
+  .nav { padding: 10px 14px; flex-wrap: wrap; gap: 10px 8px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-text .fa { font-size: 0.95rem; }
+  .brand-text .en { font-size: 0.64rem; }
+  .nav-actions { order: 2; }
+  .nav-cta { padding: 7px 13px; font-size: 0.78rem; }
+  nav.navlinks {
+    order: 3; width: 100%; justify-content: center; gap: 14px; font-size: 0.83rem;
+    padding-top: 8px; padding-inline-start: 42px;
+    border-top: 1px solid rgba(217,164,65,0.12);
+  }
   .products, .form-grid { grid-template-columns: 1fr; }
   .hero { padding: 60px 18px 72px; }
   .cta-banner { padding: 26px 22px; }
   .loc-card { padding: 26px; }
+}
+
+/* ---------- LIGHT MODE THEME (Warm Parchment & Forest Green) ---------- */
+html[data-theme="light"] {
+  --bg-espresso: #f6efe2;
+  --bg-deep: #ebe0cc;
+  --wood-card: #fffaf1;
+  --wood-card-hover: #f7ecda;
+  --wood-border: rgba(107, 66, 38, 0.22);
+  --cream: #241913;
+  --cream-dim: #665243;
+  --gold: #a66a12;
+  --amber: #c76535;
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(230, 138, 62, 0.12), transparent 45%),
+    radial-gradient(ellipse at 85% 15%, rgba(23, 75, 46, 0.08), transparent 50%),
+    var(--bg-espresso);
+}
+html[data-theme="light"] header.top {
+  background: rgba(246, 239, 226, 0.92);
+}
+html[data-theme="light"] .hero {
+  background:
+    radial-gradient(ellipse at 50% -5%, rgba(230, 138, 62, 0.25), transparent 56%),
+    radial-gradient(circle at 80% 75%, rgba(23, 75, 46, 0.1), transparent 48%),
+    #efe4d1;
+}
+html[data-theme="light"] .hero::before {
+  background-image: repeating-linear-gradient(90deg, rgba(107,66,38,0.03) 0px, rgba(107,66,38,0.03) 1px, transparent 1px, transparent 60px);
+}
+html[data-theme="light"] .btn-outline {
+  border-color: rgba(36, 25, 19, 0.28);
+  color: #241913;
+  background: rgba(255, 250, 241, 0.7);
+}
+html[data-theme="light"] .cat-nav {
+  background: rgba(246, 239, 226, 0.92);
+}
+html[data-theme="light"] .cat-nav button.active,
+html[data-theme="light"] .cat-nav a.active {
+  color: #f2e8d5;
+}
+html[data-theme="light"] .nav-cta {
+  color: #f2e8d5;
+}
+html[data-theme="light"] .cta-banner,
+html[data-theme="light"] .profile,
+html[data-theme="light"] .summary,
+html[data-theme="light"] .location {
+  color: #f2e8d5;
+}
+html[data-theme="light"] .cta-banner h2,
+html[data-theme="light"] .profile-copy b,
+html[data-theme="light"] .summary > strong,
+html[data-theme="light"] .loc-card h2 {
+  color: #f2e8d5;
+}
+html[data-theme="light"] .loc-card p {
+  color: #dfd3bf;
+}
+html[data-theme="light"] .loc-card .btn-outline {
+  color: #f2e8d5;
+  border-color: rgba(242, 232, 213, 0.35);
+  background: rgba(25, 16, 12, 0.35);
+}
+html[data-theme="light"] .field input,
+html[data-theme="light"] .field textarea {
+  background: #fffdf8;
+  color: #241913;
+}
+html[data-theme="light"] .counter {
+  background: #f2e8d5;
+}
+html[data-theme="light"] footer {
+  background: #e7dac3;
+}
+html[data-theme="light"] .notice {
+  color: #f2e8d5;
+}
+
+/* ---------- PULL-CORD LIGHT SWITCH (attached to brand logo) ---------- */
+.light-switch {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 44px;
+  height: 70px;
+  z-index: 120;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.light-switch svg {
+  width: 44px;
+  height: 175px;
+  overflow: visible;
+}
+.light-switch-hit {
+  pointer-events: auto;
+  cursor: grab;
+}
+.light-switch-hit:active {
+  cursor: grabbing;
+}
+.light-switch-hint {
+  position: absolute;
+  top: 48px;
+  right: 50px;
+  transform: translateX(4px);
+  background: var(--wood-card);
+  color: var(--cream);
+  border: 1px solid var(--wood-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s, transform .25s;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+  white-space: nowrap;
+  z-index: 119;
+}
+.light-switch:hover .light-switch-hint,
+.light-switch.dragging .light-switch-hint {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Circular reveal transition for theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 999;
+}
+@media (max-width: 640px) {
+  .light-switch { top: 36px; right: 0; width: 36px; height: 52px; }
+  .light-switch svg { width: 36px; height: 140px; }
+  .light-switch-hint { display: none; }
 }
