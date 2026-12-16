@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت منو | مستر کافی</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginView">
+  <form class="login-card" id="loginForm">
+    <h1>ورود مدیر منو</h1>
+    <div class="error-box" id="loginError"></div>
+    <label for="username">نام کاربری</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <label for="password">رمز عبور</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn-primary" type="submit">ورود</button>
+  </form>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="dashView">
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>مدیریت کافه — مستر کافی</h1>
+        <div class="sub">مدیریت منو، قیمت‌ها و مشاهده سفارش‌های آنلاین</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="btn-outline" id="viewMenuBtn" type="button">مدیریت منو</button>
+        <button class="btn-green" id="viewOrdersBtn" type="button">سفارش‌ها</button>
+        <button class="btn-outline" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+
+    <div id="menuSection">
+    <div class="tabs" id="categoryTabs"></div>
+
+    <div class="card" id="addCard">
+      <h3 style="margin-bottom:14px;">افزودن آیتم جدید</h3>
+      <div class="form-row">
+        <div style="flex:1;">
+          <label for="newName">نام آیتم</label>
+          <input id="newName" placeholder="مثلاً لاته">
+        </div>
+        <div style="flex:1;">
+          <label for="newNote">توضیح کوتاه (اختیاری)</label>
+          <input id="newNote" placeholder="مثلاً لیوان ۲۲۰">
+        </div>
+      </div>
+
+      <label>قیمت‌ها (می‌تونی چند نوع قیمت اضافه کنی، مثلاً برای انواع دان)</label>
+      <div id="newPriceRows"></div>
+      <button type="button" class="btn-outline" id="addPriceRow" style="margin-bottom:14px;">+ افزودن ردیف قیمت</button>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="newHasShot">
+        <label for="newHasShot">گزینه سینگل/دبل داشته باشه</label>
+      </div>
+      <div class="form-row" id="newShotExtraWrap" style="display:none;">
+        <div style="max-width:220px;">
+          <label for="newShotExtra">هزینه اضافه برای دبل (تومان)</label>
+          <input id="newShotExtra" type="number" value="15000">
+        </div>
+      </div>
+
+      <button class="btn-green" id="addItemBtn">افزودن آیتم</button>
+    </div>
+
+    <div id="itemsList"></div>
+    </div>
+
+    <div id="ordersSection" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3>سفارش‌های آنلاین</h3>
+          <button type="button" class="btn-outline" id="refreshOrdersBtn">بروزرسانی</button>
+        </div>
+        <div id="ordersList">در حال بارگذاری…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

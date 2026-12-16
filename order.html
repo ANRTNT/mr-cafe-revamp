@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبد سفارش و ارسال با پیک | مستر کافی</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="nav wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="logo.png" alt="لوگوی مستر کافی">
+      <div class="brand-text">
+        <span class="fa">مستر کافی</span>
+        <span class="en">Mr. Coffee — Since 2017</span>
+      </div>
+    </a>
+    <nav class="navlinks">
+      <a href="index.html">خانه</a>
+      <a href="menu.html">منو</a>
+      <a class="active" href="order.html">سفارش</a>
+      <a href="account.html">حساب کاربری</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-cta" href="menu.html">+ افزودن از منو</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-title">
+    <h1>سبد سفارش و ارسال با پیک</h1>
+    <p>انتخاب‌هات رو بررسی کن، آدرس تحویل رو بنویس تا پیامک سفارش برای کافه ارسال بشه.</p>
+  </div>
+
+  <form class="cart-layout" id="orderForm">
+    <section>
+      <div class="cart-list" id="cart"></div>
+
+      <div class="delivery-box">
+        <h3>مشخصات تحویل و ارسال با پیک</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="customerName">نام و نام خانوادگی</label>
+            <input id="customerName" name="customerName" placeholder="مثلاً علی رضایی" required>
+          </div>
+          <div class="field">
+            <label for="customerPhone">شماره موبایل</label>
+            <input id="customerPhone" name="customerPhone" type="tel" placeholder="09123456789" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="deliveryAddress">آدرس دقیق تحویل</label>
+          <input id="deliveryAddress" name="deliveryAddress" placeholder="خیابان، کوچه، پلاک، واحد" required>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="note">یادداشت برای باریستا یا پیک (اختیاری)</label>
+          <textarea id="note" name="note" placeholder="مثلاً شیر بدون لاکتوز، شکر کمتر، زنگ واحد ۲..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <aside class="summary">
+      <strong>خلاصه سفارش</strong>
+      <div class="summary-row"><span>مجموع اقلام</span><span id="subtotal">۰ تومان</span></div>
+      <div class="summary-row"><span>ارسال با پیک</span><span>رایگان</span></div>
+      <div class="summary-total"><span>مبلغ قابل پرداخت</span><span id="total">۰ تومان</span></div>
+      <button type="submit" class="btn btn-primary wide">ثبت نهایی و ارسال به کافه</button>
+      <p style="font-size:0.78rem; color:#dde3dc; margin-top:10px; text-align:center;">بلافاصله پس از ثبت، سفارش در پنل کافه ثبت و پیامک اطلاع‌رسانی ارسال می‌شود.</p>
+    </aside>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img src="logo.png" alt="لوگوی مستر کافی">
+        <span>مستر کافی — Mr. Coffee, Since 2017</span>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">خانه</a>
+        <a href="menu.html">منو</a>
+        <a href="account.html">حساب کاربری</a>
+      </div>
+    </div>
+    <div class="foot-copy">© تمامی حقوق برای مستر کافی محفوظ است.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

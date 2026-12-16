@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حساب کاربری | مستر کافی</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="nav wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="logo.png" alt="لوگوی مستر کافی">
+      <div class="brand-text">
+        <span class="fa">مستر کافی</span>
+        <span class="en">Mr. Coffee — Since 2017</span>
+      </div>
+    </a>
+    <nav class="navlinks">
+      <a href="index.html">خانه</a>
+      <a href="menu.html">منو</a>
+      <a href="order.html">سفارش</a>
+      <a class="active" href="account.html">حساب کاربری</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-cta" href="order.html">
+        <span>سبد سفارش</span>
+        <span class="cart-badge" style="display:none;">۰</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:60px;">
+  <div class="page-title">
+    <h1>حساب کاربری</h1>
+    <p>مشخصات تحویل خودت را ذخیره کن و تاریخچه سفارش‌ها را ببین.</p>
+  </div>
+
+  <section class="profile">
+    <div class="avatar" id="profileAvatar">م</div>
+    <div class="profile-copy">
+      <b id="profileName">مهمان عزیز</b>
+      <p id="profileSub">برای ثبت سریع‌تر سفارش، نام و آدرست را ذخیره کن</p>
+    </div>
+    <a class="btn btn-primary" href="menu.html">سفارش جدید</a>
+  </section>
+
+  <div class="delivery-box" style="margin-bottom:32px;">
+    <h3>اطلاعات تماس و آدرس پیش‌فرض</h3>
+    <form id="profileForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="profName">نام و نام خانوادگی</label>
+          <input id="profName" name="name" placeholder="نام شما">
+        </div>
+        <div class="field">
+          <label for="profPhone">شماره موبایل</label>
+          <input id="profPhone" name="phone" type="tel" placeholder="09123456789">
+        </div>
+      </div>
+      <div class="field">
+        <label for="profAddress">آدرس تحویل پیش‌فرض</label>
+        <input id="profAddress" name="address" placeholder="آدرس منزل یا محل کار">
+      </div>
+      <button type="submit" class="btn btn-green">ذخیره اطلاعات</button>
+    </form>
+  </div>
+
+  <h2 style="font-size:1.35rem; margin-bottom:14px;">تاریخچه سفارش‌های من</h2>
+  <div id="orderHistory"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img src="logo.png" alt="لوگوی مستر کافی">
+        <span>مستر کافی — Mr. Coffee, Since 2017</span>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">خانه</a>
+        <a href="menu.html">منو</a>
+        <a href="order.html">سفارش</a>
+      </div>
+    </div>
+    <div class="foot-copy">© تمامی حقوق برای مستر کافی محفوظ است.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
