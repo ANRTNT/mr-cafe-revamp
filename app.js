@@ -615,26 +615,30 @@ function initLightSwitch() {
     };
 
     if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const transition = document.startViewTransition(applyTheme);
-      transition.ready.then(() => {
-        const endRadius = Math.hypot(
-          Math.max(originX, window.innerWidth - originX),
-          Math.max(originY, window.innerHeight - originY)
-        );
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${originX}px ${originY}px)`,
-              `circle(${endRadius}px at ${originX}px ${originY}px)`,
-            ],
-          },
-          {
-            duration: 580,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            pseudoElement: '::view-transition-new(root)',
-          }
-        );
-      });
+      try {
+        const transition = document.startViewTransition(applyTheme);
+        transition.ready.then(() => {
+          const endRadius = Math.hypot(
+            Math.max(originX, window.innerWidth - originX),
+            Math.max(originY, window.innerHeight - originY)
+          );
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${originX}px ${originY}px)`,
+                `circle(${endRadius}px at ${originX}px ${originY}px)`,
+              ],
+            },
+            {
+              duration: 580,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        }).catch(() => {});
+      } catch {
+        applyTheme();
+      }
     } else {
       applyTheme();
     }
@@ -671,21 +675,28 @@ function initLightSwitch() {
     if (!animId) animId = requestAnimationFrame(stepSpring);
   }
 
+  // Prevent parent <a class="brand"> from navigating when clicking/tapping the cord
+  wrap.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  });
+
   knob.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    e.stopPropagation();
     dragging = true;
     toggledThisPull = false;
     startClientX = e.clientX;
     startClientY = e.clientY;
     wrap.classList.add('dragging');
-    knob.setPointerCapture(e.pointerId);
+    try { knob.setPointerCapture(e.pointerId); } catch { /* Safari SVG fallback */ }
     if (animId) {
       cancelAnimationFrame(animId);
       animId = null;
     }
   });
 
-  knob.addEventListener('pointermove', (e) => {
+  window.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const dx = e.clientX - startClientX;
     const dy = e.clientY - startClientY;
@@ -720,8 +731,8 @@ function initLightSwitch() {
     startSpring();
   };
 
-  knob.addEventListener('pointerup', endPull);
-  knob.addEventListener('pointercancel', endPull);
+  window.addEventListener('pointerup', endPull);
+  window.addEventListener('pointercancel', endPull);
 }
 
 // ============ BOOTSTRAP ============
